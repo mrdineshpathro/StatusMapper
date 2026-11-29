@@ -1,7 +1,9 @@
+import asyncio
 import errno
 import hashlib
 import json
 import os
+import signal
 from datetime import datetime, timezone
 from io import StringIO
 from pathlib import Path
@@ -38,6 +40,22 @@ def _complete_scan_report(entries, status_code: int = 200, response_time_ms: flo
         started_at=datetime(2026, 11, 29, tzinfo=timezone.utc),
         finished_at=datetime(2026, 11, 29, 0, 0, 1, tzinfo=timezone.utc),
     )
+
+
+def test_legacy_async_runner_cancels_work_on_sigint() -> None:
+    previous_handler = signal.getsignal(signal.SIGINT)
+
+    async def pending_scan() -> str:
+        loop = asyncio.get_running_loop()
+        loop.call_later(0.01, signal.raise_signal, signal.SIGINT)
+        try:
+            await asyncio.sleep(10)
+        except asyncio.CancelledError:
+            return "cancelled"
+        raise AssertionError("scheduled SIGINT did not cancel the scan task")
+
+    assert cli._run_with_legacy_sigint(pending_scan()) == "cancelled"
+    assert signal.getsignal(signal.SIGINT) == previous_handler
 
 
 @pytest.mark.parametrize(
