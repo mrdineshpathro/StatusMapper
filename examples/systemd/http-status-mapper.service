@@ -1,0 +1,20 @@
+[Unit]
+Description=Authorized HTTP Status Mapper scan
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=statusmapper
+Group=statusmapper
+UMask=0077
+Environment=STATUSMAPPER_HOME=/srv/statusmapper
+Environment=STATUSMAPPER_INPUT=approved-urls.txt
+Environment=STATUSMAPPER_CONFIG=examples/mapper.toml
+Environment=STATUSMAPPER_REPORT_DIR=/srv/statusmapper/reports
+ExecStart=/srv/statusmapper/examples/run-scheduled.sh
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/statusmapper/reports

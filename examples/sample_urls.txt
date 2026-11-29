@@ -1,0 +1,3 @@
+# Documentation examples only. Replace with URLs you are authorized to test.
+https://example.com/
+https://example.org/health

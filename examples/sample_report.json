@@ -1,0 +1,246 @@
+{
+  "metadata": {
+    "run_id": "sample-run-01",
+    "tool_version": "1.2.0",
+    "started_at": "2026-11-29T02:15:00Z",
+    "finished_at": "2026-11-29T02:15:01.900Z",
+    "duration_seconds": 1.9,
+    "project_label": "DEMO-000",
+    "effective_settings": {
+      "profile": "balanced",
+      "method": "GET",
+      "head_fallback": false,
+      "concurrency": 10,
+      "per_host_concurrency": 2,
+      "requests_per_second": 5.0,
+      "per_host_requests_per_second": 2.0,
+      "timeout_seconds": 1.5,
+      "retries": 2,
+      "verify_tls": true,
+      "scope": {
+        "allow_hosts": [
+          "*.example.test"
+        ],
+        "exclude_hosts": [],
+        "exclude_paths": [],
+        "authorization_notice": "Scope controls do not establish authorization."
+      },
+      "normalization": {
+        "normalize_hostnames": false,
+        "strip_fragments": false
+      },
+      "record_headers": [
+        "content-type"
+      ],
+      "request_header_names": [],
+      "request_header_values": "none",
+      "proxy_configured": false,
+      "webhook_configured": false,
+      "expected_statuses": [
+        "200-299"
+      ]
+    },
+    "complete": true,
+    "interrupted": false,
+    "result_fields": [
+      "input_line",
+      "original_url",
+      "status_code",
+      "response_time_ms",
+      "final_url",
+      "redirect_count",
+      "error_type",
+      "error",
+      "response_headers",
+      "normalized_url",
+      "request_method",
+      "http_version",
+      "warnings",
+      "certificate_expires_at",
+      "certificate_days_remaining",
+      "expected",
+      "redirect_hops",
+      "dns_time_ms",
+      "connection_time_ms",
+      "tls_time_ms",
+      "time_to_first_byte_ms"
+    ]
+  },
+  "summary": {
+    "http_responses": 2,
+    "status_counts": {
+      "200": 1,
+      "503": 1
+    },
+    "class_counts": {
+      "1xx": 0,
+      "2xx": 1,
+      "3xx": 0,
+      "4xx": 0,
+      "5xx": 1,
+      "other": 0
+    },
+    "invalid_urls": 0,
+    "timeouts": 1,
+    "other_errors": 0,
+    "error_counts": {
+      "timeout": 1
+    },
+    "minimum_ms": 103.21,
+    "maximum_ms": 1500.0,
+    "average_ms": 604.57,
+    "median_ms": 210.5,
+    "p90_ms": 1500.0,
+    "p95_ms": 1500.0,
+    "host_groups": {
+      "api.example.test": {
+        "status_counts": {
+          "200": 1,
+          "503": 1
+        },
+        "error_counts": {}
+      },
+      "www.example.test": {
+        "status_counts": {},
+        "error_counts": {
+          "timeout": 1
+        }
+      }
+    },
+    "status_class_groups": {
+      "1xx": {
+        "count": 0,
+        "hosts": {}
+      },
+      "2xx": {
+        "count": 1,
+        "hosts": {
+          "api.example.test": 1
+        }
+      },
+      "3xx": {
+        "count": 0,
+        "hosts": {}
+      },
+      "4xx": {
+        "count": 0,
+        "hosts": {}
+      },
+      "5xx": {
+        "count": 1,
+        "hosts": {
+          "api.example.test": 1
+        }
+      },
+      "other": {
+        "count": 0,
+        "hosts": {}
+      }
+    },
+    "expected_count": 1,
+    "unexpected_count": 1,
+    "warning_count": 0,
+    "slowest": [
+      {
+        "original_url": "https://www.example.test/health",
+        "response_time_ms": 1500.0
+      },
+      {
+        "original_url": "https://api.example.test/unstable",
+        "response_time_ms": 210.5
+      },
+      {
+        "original_url": "https://api.example.test/health",
+        "response_time_ms": 103.21
+      }
+    ],
+    "completed_requests": 3,
+    "valid_requests": 3,
+    "duplicates_found": 0,
+    "duplicates_skipped": 0,
+    "truncated_count": 0,
+    "elapsed_seconds": 1.9,
+    "interrupted": false,
+    "duration_exceeded": false,
+    "run_id": "sample-run-01",
+    "started_at": "2026-11-29T02:15:00Z",
+    "finished_at": "2026-11-29T02:15:01.900Z",
+    "tool_version": "1.2.0"
+  },
+  "results": [
+    {
+      "input_line": 1,
+      "original_url": "https://api.example.test/health",
+      "status_code": 200,
+      "response_time_ms": 103.21,
+      "final_url": "https://api.example.test/health",
+      "redirect_count": 0,
+      "error_type": null,
+      "error": null,
+      "response_headers": {
+        "content-type": "application/json"
+      },
+      "normalized_url": null,
+      "request_method": "GET",
+      "http_version": "HTTP/1.1",
+      "warnings": [],
+      "certificate_expires_at": null,
+      "certificate_days_remaining": null,
+      "expected": true,
+      "redirect_hops": [],
+      "dns_time_ms": null,
+      "connection_time_ms": null,
+      "tls_time_ms": null,
+      "time_to_first_byte_ms": null
+    },
+    {
+      "input_line": 2,
+      "original_url": "https://api.example.test/unstable",
+      "status_code": 503,
+      "response_time_ms": 210.5,
+      "final_url": "https://api.example.test/unstable",
+      "redirect_count": 0,
+      "error_type": null,
+      "error": null,
+      "response_headers": {
+        "content-type": "text/plain"
+      },
+      "normalized_url": null,
+      "request_method": "GET",
+      "http_version": "HTTP/2",
+      "warnings": [],
+      "certificate_expires_at": null,
+      "certificate_days_remaining": null,
+      "expected": false,
+      "redirect_hops": [],
+      "dns_time_ms": null,
+      "connection_time_ms": null,
+      "tls_time_ms": null,
+      "time_to_first_byte_ms": null
+    },
+    {
+      "input_line": 3,
+      "original_url": "https://www.example.test/health",
+      "status_code": null,
+      "response_time_ms": 1500.0,
+      "final_url": null,
+      "redirect_count": 0,
+      "error_type": "timeout",
+      "error": "Request timed out after 1.5 seconds",
+      "response_headers": {},
+      "normalized_url": null,
+      "request_method": "GET",
+      "http_version": null,
+      "warnings": [],
+      "certificate_expires_at": null,
+      "certificate_days_remaining": null,
+      "expected": null,
+      "redirect_hops": [],
+      "dns_time_ms": null,
+      "connection_time_ms": null,
+      "tls_time_ms": null,
+      "time_to_first_byte_ms": null
+    }
+  ],
+  "schema_version": 1
+}

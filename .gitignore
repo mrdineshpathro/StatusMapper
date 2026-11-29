@@ -1,0 +1,32 @@
+# Python bytecode and test/build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local scan inputs/outputs, checkpoints, and temporary atomic-write files
+urls.txt
+results.csv
+results.json
+*.checkpoint.json
+checkpoints/
+reports/
+.*.tmp
+
+# Tooling caches
+.ruff_cache/
+.mypy_cache/
+
+# Editor/OS files
+.DS_Store
+.idea/
+.vscode/
