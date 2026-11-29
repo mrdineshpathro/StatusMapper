@@ -9,6 +9,7 @@ import json
 import math
 import os
 import re
+import signal
 import sys
 import uuid
 from datetime import datetime, timezone
@@ -63,6 +64,45 @@ MAX_REQUESTS_PER_SECOND = 1_000_000.0
 STATUS_CLASSES = ("1xx", "2xx", "3xx", "4xx", "5xx", "other")
 RESPONSE_HEADER_CHOICES = ("content-type", "content-length", "location", "server")
 _HEADER_NAME = re.compile(r"^[!#$%&'*+.^_`|~0-9A-Za-z-]+$")
+
+
+def _run_with_legacy_sigint(coroutine: Any) -> Any:
+    """Run a coroutine with asyncio.Runner-style SIGINT cancellation on Python 3.10."""
+
+    async def cancel_on_interrupt() -> Any:
+        task = asyncio.current_task()
+        if task is None:
+            return await coroutine
+        loop = asyncio.get_running_loop()
+        try:
+            previous_handler = signal.getsignal(signal.SIGINT)
+            interrupted = False
+
+            def handle_sigint(signum: int, frame: Any) -> None:
+                nonlocal interrupted
+                if interrupted:
+                    signal.default_int_handler(signum, frame)
+                    return
+                interrupted = True
+                loop.call_soon_threadsafe(task.cancel)
+
+            signal.signal(signal.SIGINT, handle_sigint)
+        except ValueError:
+            return await coroutine
+
+        try:
+            return await coroutine
+        finally:
+            signal.signal(signal.SIGINT, previous_handler)
+
+    return asyncio.run(cancel_on_interrupt())
+
+
+def _run_async(coroutine: Any) -> Any:
+    """Run a coroutine and preserve graceful Ctrl+C handling on supported Python versions."""
+    if sys.version_info < (3, 11):
+        return _run_with_legacy_sigint(coroutine)
+    return asyncio.run(coroutine)
 
 
 def _positive_int(value: str) -> int:
@@ -2071,7 +2111,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     dashboard_callback = progress_callback if not args.quiet else None
     try:
-        report = asyncio.run(
+        report = _run_async(
             scan_entries(
                 entries,
                 config,
