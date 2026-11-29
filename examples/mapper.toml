@@ -1,0 +1,56 @@
+# Example only: replace hostname patterns with systems you are explicitly
+# authorized to test. Scope controls are guardrails, not proof of authorization.
+
+[scan]
+profile = "gentle"
+method = "GET"
+head_fallback = false
+timeout = 12
+retries = 1
+requests_per_second = 1
+per_host_requests_per_second = 0.5
+follow_redirects = true
+verify_tls = true
+normalize_hostnames = true
+strip_fragments = true
+# Optional request metadata. Do not put secrets in this example file.
+accept = "application/json, */*"
+
+[input]
+input = "approved-urls.txt"
+input_format = "text"
+deduplicate = true
+
+[scope]
+allow_hosts = ["*.example.test"]
+exclude_hosts = ["admin.example.test"]
+exclude_paths = ["/private/*", "/logout"]
+
+[outputs]
+jsonl = "reports/nightly.jsonl"
+report_json = "reports/nightly-report.json"
+html = "reports/nightly.html"
+html_theme = "dark"
+
+[automation]
+fail_on_status = ["500,502,503"]
+fail_on_unexpected = true
+
+[status_policy]
+default = ["200-299"]
+
+[[status_policy.rules]]
+host = "api.example.test"
+path = "/health*"
+statuses = ["200", "204"]
+
+[reports]
+project_label = "CHG-1234"
+# Fields can be omitted from every generated report/checkpoint:
+# omit_fields = ["final-url", "response-headers", "certificate"]
+retention_days = 60
+
+[notifications]
+# Uncomment and configure only if an authorized webhook endpoint is available.
+# webhook = "https://hooks.example.test/your-private-endpoint"
+webhook_timeout = 5

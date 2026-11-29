@@ -1,0 +1,11 @@
+[Unit]
+Description=Run authorized HTTP Status Mapper scan daily
+
+[Timer]
+OnCalendar=*-*-* 02:15:00
+Persistent=true
+RandomizedDelaySec=5m
+Unit=http-status-mapper.service
+
+[Install]
+WantedBy=timers.target
